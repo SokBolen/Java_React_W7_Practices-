@@ -6,6 +6,7 @@ export const Carousel = ({ images }) => {
   const [crrImageIndex, setCrrImageIndex] = React.useState(0);
 
   /* You will need to hanle the click on left and right button */
+  /* You will need to manage the cases when we are on the last image or first image*/
   function handleClickLeft(){
     setCrrImageIndex((prev)=> prev == 0 ? images.length -1 : prev -1);
   }
@@ -14,8 +15,8 @@ export const Carousel = ({ images }) => {
     setCrrImageIndex((prev)=> prev == images.length -1 ? 0 : prev + 1);
   }
 
-  /* You will need to manage the cases when we are on the last image or first image*/
-
+  
+  
   return (
     <div className="carousel">
       <BsArrowLeftCircleFill className="arrow arrow-left" onClick={handleClickLeft}/>
